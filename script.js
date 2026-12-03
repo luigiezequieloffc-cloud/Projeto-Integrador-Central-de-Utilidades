@@ -39,35 +39,72 @@ function calcularInvestimento(valorInicial, aporteMensal, taxaMensal, meses) {
     return saldo;
 }
 
-let opcao;
+function calcularTotalDespesas(despesas) {
+    let total = 0;
 
-while (opcao !== 5) {
+    for (let i = 0; i < despesas.length; i++) {
+        total = total + despesas[i].valor;
+    }
 
-    opcao = Number(prompt(
-        "CENTRAL DE UTILIDADES\n\n" +
-        "1 - Calculadora de descontos\n" +
-        "2 - Calculadora de parcelas\n" +
-        "3 - Simulador de investimentos\n" +
-        "4 - Divisor de despesas\n" +
-        "5 - Sair"
-    ));
+    return arredondar2(total);
+}
+
+function calcularValorPorPessoa(total, quantidadePessoas) {
+    return arredondar2(total / quantidadePessoas);
+}
+
+function listarDespesas(despesas) {
+    let lista = "";
+
+    for (let i = 0; i < despesas.length; i++) {
+        lista = lista + (i + 1) + " - " +
+            despesas[i].descricao + ": R$ " +
+            arredondar2(despesas[i].valor) + "\n";
+    }
+
+    return lista;
+}
+
+function solicitarNumero(mensagem, mensagemErro, minimo, maximo, inteiro, maiorQueMinimo) {
+    let entrada = prompt(mensagem);
+
+    while (entrada !== null) {
+        let numero = Number(entrada);
+
+        if (entrada !== "" && !isNaN(numero) &&
+            (maiorQueMinimo ? numero > minimo : numero >= minimo) &&
+            numero <= maximo &&
+            (!inteiro || numero % 1 === 0)) {
+            return numero;
+        }
+
+        alert(mensagemErro);
+        entrada = prompt("Digite novamente:");
+    }
+
+    return null;
+}
+
+function executarOpcao(opcao) {
 
     switch (opcao) {
 
         case 1: {
-            let preco = Number(prompt("Informe o preço original do produto:"));
+            let preco = solicitarNumero(
+                "Informe o preço original do produto:",
+                "Preço inválido! Informe um valor maior que zero.",
+                0, Infinity, false, true
+            );
 
-            while (!(preco > 0)) {
-                alert("Preço inválido!");
-                preco = Number(prompt("Digite novamente o preço:"));
-            }
+            if (preco === null) return;
 
-            let percentual = Number(prompt("Informe o percentual de desconto:"));
+            let percentual = solicitarNumero(
+                "Informe o percentual de desconto:",
+                "Desconto inválido! Informe um valor entre 0 e 100.",
+                0, 100, false, false
+            );
 
-            while (!(percentual >= 0 && percentual <= 100)) {
-                alert("Desconto inválido!");
-                percentual = Number(prompt("Digite novamente o desconto:"));
-            }
+            if (percentual === null) return;
 
             let precoFinal = calcularDesconto(preco, percentual);
             let valorDesconto = arredondar2(preco - precoFinal);
@@ -83,19 +120,21 @@ while (opcao !== 5) {
         }
 
         case 2: {
-            let valorTotal = Number(prompt("Informe o valor total da compra:"));
+            let valorTotal = solicitarNumero(
+                "Informe o valor total da compra:",
+                "Valor inválido! Informe um valor maior que zero.",
+                0, Infinity, false, true
+            );
 
-            while (!(valorTotal > 0)) {
-                alert("Valor inválido!");
-                valorTotal = Number(prompt("Digite novamente o valor:"));
-            }
+            if (valorTotal === null) return;
 
-            let quantidadeParcelas = Number(prompt("Informe a quantidade de parcelas:"));
+            let quantidadeParcelas = solicitarNumero(
+                "Informe a quantidade de parcelas:",
+                "Quantidade inválida! Informe um número inteiro maior que zero.",
+                0, Infinity, true, true
+            );
 
-            while (!(quantidadeParcelas > 0) || quantidadeParcelas % 1 !== 0) {
-                alert("Quantidade inválida!");
-                quantidadeParcelas = Number(prompt("Digite novamente a quantidade:"));
-            }
+            if (quantidadeParcelas === null) return;
 
             let valorParcela = calcularParcela(valorTotal, quantidadeParcelas);
 
@@ -109,33 +148,37 @@ while (opcao !== 5) {
         }
 
         case 3: {
-            let valorInicial = Number(prompt("Informe o valor inicial:"));
+            let valorInicial = solicitarNumero(
+                "Informe o valor inicial:",
+                "Valor inválido! Informe zero ou um valor positivo.",
+                0, Infinity, false, false
+            );
 
-            while (!(valorInicial >= 0)) {
-                alert("Valor inválido!");
-                valorInicial = Number(prompt("Digite novamente o valor inicial:"));
-            }
+            if (valorInicial === null) return;
 
-            let aporteMensal = Number(prompt("Informe o aporte mensal:"));
+            let aporteMensal = solicitarNumero(
+                "Informe o aporte mensal:",
+                "Aporte inválido! Informe zero ou um valor positivo.",
+                0, Infinity, false, false
+            );
 
-            while (!(aporteMensal >= 0)) {
-                alert("Aporte inválido!");
-                aporteMensal = Number(prompt("Digite novamente o aporte:"));
-            }
+            if (aporteMensal === null) return;
 
-            let taxaMensal = Number(prompt("Informe a taxa mensal (%):"));
+            let taxaMensal = solicitarNumero(
+                "Informe a taxa mensal (%):",
+                "Taxa inválida! Informe zero ou um valor positivo.",
+                0, Infinity, false, false
+            );
 
-            while (!(taxaMensal >= 0)) {
-                alert("Taxa inválida!");
-                taxaMensal = Number(prompt("Digite novamente a taxa:"));
-            }
+            if (taxaMensal === null) return;
 
-            let meses = Number(prompt("Informe o período em meses:"));
+            let meses = solicitarNumero(
+                "Informe o período em meses:",
+                "Período inválido! Informe um número inteiro maior que zero.",
+                0, Infinity, true, true
+            );
 
-            while (!(meses > 0) || meses % 1 !== 0) {
-                alert("Período inválido!");
-                meses = Number(prompt("Digite novamente o período:"));
-            }
+            if (meses === null) return;
 
             let saldoFinal = calcularInvestimento(
                 valorInicial,
@@ -148,7 +191,7 @@ while (opcao !== 5) {
             let rendimento = arredondar2(saldoFinal - totalInvestido);
 
             alert(
-                "Saldo final: R$ " + arredondar2(saldoFinal) +
+                "Saldo final: R$ " + saldoFinal +
                 "\nTotal investido: R$ " + totalInvestido +
                 "\nRendimento: R$ " + rendimento
             );
@@ -157,34 +200,73 @@ while (opcao !== 5) {
         }
 
         case 4: {
-            let totalDespesas = 0;
-            let despesa;
+            let despesas = [];
+            let continuar;
 
             do {
-                despesa = Number(prompt("Informe o valor da despesa (0 para encerrar):"));
+                let descricao = prompt("Informe a descrição da despesa:");
 
-                while (!(despesa >= 0)) {
-                    alert("Valor inválido!");
-                    despesa = Number(prompt("Digite novamente a despesa:"));
+                if (descricao === null) return;
+
+                while (descricao === "") {
+                    alert("A descrição não pode ficar vazia.");
+                    descricao = prompt("Informe a descrição da despesa:");
+
+                    if (descricao === null) return;
                 }
 
-                totalDespesas = totalDespesas + despesa;
+                let valor = solicitarNumero(
+                    "Informe o valor da despesa:",
+                    "Valor inválido! Informe um valor maior que zero.",
+                    0, Infinity, false, true
+                );
 
-            } while (despesa !== 0);
+                if (valor === null) return;
 
-            totalDespesas = arredondar2(totalDespesas);
+                let despesa = {
+                    descricao: descricao,
+                    valor: arredondar2(valor)
+                };
 
-            let quantidadePessoas = Number(prompt("Informe a quantidade de pessoas:"));
+                despesas.push(despesa);
 
-            while (!(quantidadePessoas > 0) || quantidadePessoas % 1 !== 0) {
-                alert("Quantidade inválida!");
-                quantidadePessoas = Number(prompt("Digite novamente a quantidade:"));
-            }
+                continuar = prompt(
+                    "Deseja informar outra despesa? Digite s para sim ou n para não."
+                );
 
-            let valorPessoa = arredondar2(totalDespesas / quantidadePessoas);
+                while (continuar !== null &&
+                    continuar !== "s" && continuar !== "n") {
+
+                    alert("Resposta inválida! Digite s ou n.");
+
+                    continuar = prompt(
+                        "Deseja informar outra despesa? Digite s para sim ou n para não."
+                    );
+                }
+
+                if (continuar === null) return;
+
+            } while (continuar === "s");
+
+            let totalDespesas = calcularTotalDespesas(despesas);
+
+            let quantidadePessoas = solicitarNumero(
+                "Informe a quantidade de pessoas que participarão da divisão:",
+                "Quantidade inválida! Informe um número inteiro maior que zero.",
+                0, Infinity, true, true
+            );
+
+            if (quantidadePessoas === null) return;
+
+            let valorPessoa = calcularValorPorPessoa(
+                totalDespesas,
+                quantidadePessoas
+            );
 
             alert(
-                "Total das despesas: R$ " + totalDespesas +
+                "DETALHAMENTO DAS DESPESAS\n\n" +
+                listarDespesas(despesas) +
+                "\nTotal das despesas: R$ " + totalDespesas +
                 "\nQuantidade de pessoas: " + quantidadePessoas +
                 "\nValor por pessoa: R$ " + valorPessoa
             );
@@ -192,11 +274,7 @@ while (opcao !== 5) {
             break;
         }
 
-        case 5:
-            alert("Obrigado por utilizar a Central de Utilidades!");
-            break;
-
         default:
-            alert("Opção inválida! Escolha uma opção de 1 a 5.");
+            alert("Opção inválida!");
     }
 }

@@ -16,11 +16,11 @@ header {
     background-color: #172943;
     text-align: center;
     padding: 40px 20px;
-    border-bottom: 3px solid #20b486;
+    border-bottom: 3px solid #20c997;
 }
 
 header h1 {
-    color: #20b486;
+    color: #20c997;
     margin-bottom: 10px;
 }
 
@@ -37,7 +37,7 @@ main {
 
 main h2 {
     margin-bottom: 15px;
-    color: #20b486;
+    color: #20c997;
 }
 
 main > p {
@@ -55,16 +55,22 @@ main > p {
 }
 
 .cartao {
-    background-color: #203653;
+    background-color: #18283d;
     border: 1px solid #29415e;
     border-radius: 10px;
     padding: 25px;
     flex: 1 1 250px;
     text-align: left;
+    transition: 0.3s;
+}
+
+.cartao:hover {
+    border-color: #20c997;
+    transform: translateY(-4px);
 }
 
 .cartao h3 {
-    color: #20b486;
+    color: #20c997;
     margin-bottom: 10px;
 }
 
@@ -72,11 +78,33 @@ main > p {
     color: #cbd5e1;
 }
 
+.cartao button {
+    background-color: #20c997;
+    color: #101b2d;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.cartao button:hover {
+    background-color: #35e0ac;
+    transform: translateY(-2px);
+}
+
+.cartao button:active {
+    transform: translateY(0);
+}
+
 footer {
     background-color: #172943;
     text-align: center;
     padding: 20px;
     margin-top: 50px;
-    border-top: 2px solid #20b486;
+    border-top: 2px solid #20c997;
     color: #cbd5e1;
 }
