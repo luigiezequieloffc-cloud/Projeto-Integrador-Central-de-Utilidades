@@ -17,3 +17,13 @@ Nesta versão, atualizei o Divisor de Despesas para permitir cadastrar várias d
 Também implementei o armazenamento das despesas em arrays e objetos, o cálculo do valor total e a divisão entre os participantes.
 
 Fiz testes e ajustes nas validações para evitar valores inválidos.
+
+# Central de Utilidades – Versão 3.0
+
+Nesta versão, fiz a integração das ferramentas ao projeto e melhorias para permitir uma melhor visualização e utilização em celulares, adicionando ajustes de responsividade ao layout.
+
+Corrigi o problema de descrições longas que ultrapassavam a tela e aumentei a área de toque do botão Remover.
+
+Também ajustei a apresentação dos valores monetários para o formato brasileiro e melhorei a validação dos formulários.
+
+Fiz testes e ajustes para verificar se as alterações estavam funcionando corretamente.
