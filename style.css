@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -10,9 +9,15 @@ body {
     color: #f1f5f9;
     font-family: Arial, sans-serif;
     line-height: 1.6;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
 }
 
 header {
+    grid-column: 1 / -1;
+    grid-row: 1;
     background-color: #172943;
     text-align: center;
     padding: 40px 20px;
@@ -29,8 +34,12 @@ header p {
 }
 
 main {
+    grid-column: 2 / 12;
+    grid-row: 2;
     max-width: 1100px;
-    margin: 40px auto;
+    width: 100%;
+    justify-self: center;
+    margin: 40px 0;
     padding: 30px;
     text-align: center;
 }
@@ -47,10 +56,10 @@ main > p {
 }
 
 .ferramentas {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+    gap: 24px;
     margin-top: 30px;
 }
 
@@ -59,8 +68,11 @@ main > p {
     border: 1px solid #29415e;
     border-radius: 10px;
     padding: 25px;
-    flex: 1 1 250px;
     text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
     transition: 0.3s;
 }
 
@@ -71,11 +83,47 @@ main > p {
 
 .cartao h3 {
     color: #20c997;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
+}
+
+.cartao h4 {
+    color: #20c997;
+    margin-top: 15px;
+    margin-bottom: 6px;
 }
 
 .cartao p {
     color: #cbd5e1;
+}
+
+.painel-ferramenta {
+    display: none;
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #29415e;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    color: #cbd5e1;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #101b2d;
+    color: #f1f5f9;
+    border: 1px solid #29415e;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
 }
 
 .cartao button {
@@ -87,7 +135,8 @@ main > p {
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 15px;
+    margin-top: 10px;
+    width: 100%;
     transition: 0.3s;
 }
 
@@ -100,11 +149,115 @@ main > p {
     transform: translateY(0);
 }
 
+.resultado {
+    display: none;
+    margin-top: 15px;
+    padding: 14px;
+    background-color: #101b2d;
+    border-left: 4px solid #20c997;
+    border-radius: 6px;
+}
+
+.resultado p {
+    margin-bottom: 6px;
+}
+
+.mensagem-erro {
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+.lista-despesas {
+    list-style: none;
+    margin-bottom: 8px;
+}
+
+.lista-despesas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background-color: #101b2d;
+    border: 1px solid #29415e;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+}
+
+.lista-despesas .btn-remover {
+    background-color: #29415e;
+    color: #f1f5f9;
+    border: 1px solid #20c997;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    margin-top: 0;
+    width: auto;
+    cursor: pointer;
+}
+
+.lista-despesas .btn-remover:hover {
+    background-color: #20c997;
+    color: #101b2d;
+}
+
 footer {
+    grid-column: 1 / -1;
+    grid-row: 3;
     background-color: #172943;
     text-align: center;
     padding: 20px;
     margin-top: 50px;
     border-top: 2px solid #20c997;
     color: #cbd5e1;
+}
+
+@media (max-width: 768px) {
+    body {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        grid-column: 1;
+        padding: 24px 16px;
+    }
+
+    main {
+        grid-column: 1;
+        margin: 20px auto;
+        padding: 16px;
+    }
+
+    .ferramentas {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        grid-column: 1;
+    }
+}
+
+/* Ajustes para evitar que textos longos ultrapassem a tela */
+.ferramentas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cartao {
+    min-width: 0;
+}
+
+.lista-despesas li {
+    overflow-wrap: anywhere;
+}
+
+.lista-despesas .btn-remover {
+    min-height: 44px;
+    padding: 10px 12px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .ferramentas {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

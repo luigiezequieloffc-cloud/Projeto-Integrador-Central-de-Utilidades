@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -35,7 +34,22 @@
                     Calcule o valor do desconto e descubra
                     o preço final de um produto.
                 </p>
-                <button onclick="executarOpcao(1)">Abrir calculadora</button>
+
+                <button type="button" id="btn-abrir-desconto">Abrir calculadora</button>
+
+                <div id="painel-desconto" class="painel-ferramenta">
+                    <form id="form-desconto" novalidate>
+                        <label for="preco-original">Preço original (R$):</label>
+                        <input type="number" id="preco-original" step="0.01" placeholder="Ex.: 200.00">
+
+                        <label for="percentual-desconto">Desconto (%):</label>
+                        <input type="number" id="percentual-desconto" step="0.01" placeholder="Ex.: 15">
+
+                        <button type="submit">Calcular Desconto</button>
+                    </form>
+
+                    <div id="resultado-desconto" class="resultado"></div>
+                </div>
             </div>
 
             <div class="cartao">
@@ -44,7 +58,22 @@
                     Descubra o valor de cada parcela de uma compra
                     sem juros.
                 </p>
-                <button onclick="executarOpcao(2)">Abrir calculadora</button>
+
+                <button type="button" id="btn-abrir-parcelas">Abrir calculadora</button>
+
+                <div id="painel-parcelas" class="painel-ferramenta">
+                    <form id="form-parcelas" novalidate>
+                        <label for="valor-total-compra">Valor total da compra (R$):</label>
+                        <input type="number" id="valor-total-compra" step="0.01" placeholder="Ex.: 1200.00">
+
+                        <label for="quantidade-parcelas">Quantidade de parcelas:</label>
+                        <input type="number" id="quantidade-parcelas" step="1" placeholder="Ex.: 6">
+
+                        <button type="submit">Calcular Parcelas</button>
+                    </form>
+
+                    <div id="resultado-parcelas" class="resultado"></div>
+                </div>
             </div>
 
             <div class="cartao">
@@ -53,7 +82,28 @@
                     Simule o crescimento de um investimento
                     ao longo dos meses.
                 </p>
-                <button onclick="executarOpcao(3)">Abrir simulador</button>
+
+                <button type="button" id="btn-abrir-investimentos">Abrir simulador</button>
+
+                <div id="painel-investimentos" class="painel-ferramenta">
+                    <form id="form-investimentos" novalidate>
+                        <label for="valor-inicial">Investimento inicial (R$):</label>
+                        <input type="number" id="valor-inicial" step="0.01" placeholder="Ex.: 1000.00">
+
+                        <label for="aporte-mensal">Aporte mensal (R$):</label>
+                        <input type="number" id="aporte-mensal" step="0.01" placeholder="Ex.: 200.00">
+
+                        <label for="taxa-mensal">Taxa de rendimento mensal (%):</label>
+                        <input type="number" id="taxa-mensal" step="0.01" placeholder="Ex.: 1.00">
+
+                        <label for="periodo-meses">Período (meses):</label>
+                        <input type="number" id="periodo-meses" step="1" placeholder="Ex.: 12">
+
+                        <button type="submit">Simular Investimento</button>
+                    </form>
+
+                    <div id="resultado-investimentos" class="resultado"></div>
+                </div>
             </div>
 
             <div class="cartao">
@@ -62,7 +112,30 @@
                     Calcule o total das despesas e divida
                     o valor entre participantes.
                 </p>
-                <button onclick="executarOpcao(4)">Abrir divisor</button>
+
+                <button type="button" id="btn-abrir-despesas">Abrir divisor</button>
+
+                <div id="painel-despesas" class="painel-ferramenta">
+                    <form id="form-adicionar-despesa" novalidate>
+                        <label for="descricao-despesa">Descrição da despesa:</label>
+                        <input type="text" id="descricao-despesa" placeholder="Ex.: Almoço">
+
+                        <label for="valor-despesa">Valor da despesa (R$):</label>
+                        <input type="number" id="valor-despesa" step="0.01" placeholder="Ex.: 80.00">
+
+                        <button type="submit">Adicionar Despesa</button>
+                    </form>
+
+                    <p id="mensagem-despesa" class="mensagem-erro"></p>
+
+                    <h4>Despesas incluídas:</h4>
+                    <ul id="lista-despesas" class="lista-despesas"></ul>
+
+                    <label for="quantidade-pessoas">Quantidade de pessoas:</label>
+                    <input type="number" id="quantidade-pessoas" step="1" value="1" min="1">
+
+                    <div id="resultado-despesas" class="resultado"></div>
+                </div>
             </div>
 
         </div>
